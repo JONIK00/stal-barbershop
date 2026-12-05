@@ -16,7 +16,7 @@ export type Dict = {
     ctaBook: string;
     ctaBoard: string;
     stats: { value: string; label: string }[];
-    strip: { address: string; hours: string; daysOff: string; daysOffValue: string };
+    strip: { address: string; hours: string };
   };
   ticker: string[];
   about: {
@@ -174,7 +174,7 @@ export const translations: Record<Lang, Dict> = {
       ctaBook: "Записаться онлайн",
       ctaBoard: "Прайс",
       stats: [],
-      strip: { address: "Адрес", hours: "Часы работы", daysOff: "Выходные", daysOffValue: "Пн и Чт" },
+      strip: { address: "Адрес", hours: "Часы работы" },
     },
     ticker: ["ВОЗЬМЁМ БЕЗ ЗАПИСИ","ВТ, СР, ПТ–ВС · 11:00–20:30","БРИТЬЁ ОПАСНОЙ БРИТВОЙ","ОНЛАЙН-ЗАПИСЬ — ПЕРВЫЙ СТУЛ 11:00","ГОРЯЧЕЕ ПОЛОТЕНЦЕ · КОЖА · ЛАТУНЬ","+7 925 038-75-74"],
     about: {
@@ -370,7 +370,7 @@ export const translations: Record<Lang, Dict> = {
       ctaBook: "Book online",
       ctaBoard: "See the board",
       stats: [],
-      strip: { address: "Address", hours: "Hours", daysOff: "Days off", daysOffValue: "Mon & Thu" },
+      strip: { address: "Address", hours: "Hours" },
     },
     ticker: ["WALK-INS WELCOME","TUE, WED, FRI–SUN · 11:00–20:30","STRAIGHT-RAZOR SHAVES","BOOK ONLINE — FIRST CHAIR 11:00","HOT TOWEL · LEATHER · BRASS","+7 925 038-75-74"],
     about: {
