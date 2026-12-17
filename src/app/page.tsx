@@ -6,10 +6,16 @@ import { useI18n } from "@/components/barbershop/i18n";
 import { site, services as serviceIcons, masters as masterData } from "@/components/barbershop/data";
 import { SectionShell, SectionHeading, Eyebrow, RivetDivider } from "@/components/barbershop/shared";
 import {
-  BrandMark, MenuIcon, CloseIcon, PhoneIcon, ClockIcon, ArrowIcon, ArrowDownIcon, PinIcon,
+  BrandMark, LogoMark, MenuIcon, CloseIcon, PhoneIcon, ClockIcon, ArrowIcon, ArrowDownIcon, PinIcon,
   RazorIcon, ScissorsIcon, ClipperIcon, CombIcon, MustacheIcon, BeardIcon, SmileIcon,
   InstagramIcon, TelegramIcon, VkIcon, StarIcon, ArrowUpIcon,
 } from "@/components/barbershop/icons";
+
+/* Кнопки записи: если bookingUrl — внешний адрес (виджет CRM), открываем в новой вкладке;
+если якорь на сайте — обычный переход. Задаётся через NEXT_PUBLIC_BOOKING_URL при сборке. */
+const bookingLinkProps = site.bookingUrl.startsWith("http")
+  ? { target: "_blank" as const, rel: "noopener noreferrer" }
+  : {};
 
 /* ============ SCROLL PROGRESS ============ */
 function ScrollProgress() {
@@ -76,7 +82,7 @@ function Header() {
       <div className={`border-b transition-all duration-300 ${scrolled ? "border-ash/20 bg-ink/90 backdrop-blur-md" : "border-transparent bg-ink/40 backdrop-blur-sm"}`}>
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 md:px-12 lg:px-20">
           <a href="#top" className="group flex items-center gap-3" aria-label={`${t.brandName} — home`}>
-            <BrandMark className="h-10 w-10 shrink-0 text-rust transition-transform duration-300 group-hover:rotate-6" />
+            <LogoMark className="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:rotate-6" />
             <span className="flex flex-col leading-none">
               <span className="font-anton text-xl tracking-[0.06em] text-cream">{t.brandName}</span>
               <span className="mt-1 font-display text-[0.6rem] uppercase tracking-[0.3em] text-brass/80">{t.footer.tagline}</span>
@@ -95,7 +101,7 @@ function Header() {
             <a href={site.phoneHref} className="hidden items-center gap-2 font-display text-sm uppercase tracking-[0.14em] text-cream/80 transition-colors hover:text-brass md:flex" aria-label={`Call ${site.phone}`}>
               <PhoneIcon className="h-4 w-4" /><span className="hidden xl:inline">{site.phone}</span>
             </a>
-            <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-rust hidden sm:inline-flex text-xs">{t.ui.book}<ArrowIcon className="h-3.5 w-3.5" /></a>
+            <a href={site.bookingUrl} {...bookingLinkProps} className="btn-rust hidden sm:inline-flex text-xs">{t.ui.book}<ArrowIcon className="h-3.5 w-3.5" /></a>
             <button type="button" onClick={() => setOpen(true)} className="flex h-10 w-10 items-center justify-center border border-ash/30 text-cream transition-colors hover:border-brass hover:text-brass lg:hidden" aria-label={t.ui.openMenu} aria-expanded={open}>
               <MenuIcon className="h-5 w-5" />
             </button>
@@ -105,7 +111,7 @@ function Header() {
       {open && (
         <div className="fixed inset-0 z-50 bg-ink/98 backdrop-blur-sm lg:hidden">
           <div className="flex h-16 items-center justify-between border-b border-ash/20 px-5">
-            <span className="font-anton text-lg tracking-[0.06em] text-cream">{t.brandName}</span>
+            <div className="flex items-center gap-3"><LogoMark className="h-10 w-10 shrink-0" /><span className="font-anton text-lg tracking-[0.06em] text-cream">{t.brandName}</span></div>
             <button type="button" onClick={() => setOpen(false)} className="flex h-10 w-10 items-center justify-center border border-ash/30 text-cream hover:border-brass hover:text-brass" aria-label={t.ui.closeMenu}><CloseIcon className="h-5 w-5" /></button>
           </div>
           <nav className="flex flex-col gap-1 px-5 py-8" aria-label="Mobile" onClick={() => setOpen(false)}>
@@ -115,7 +121,7 @@ function Header() {
               </a>
             ))}
           </nav>
-          <div className="px-5 pt-4"><a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-rust w-full text-sm">{t.ui.bookChair}<ArrowIcon className="h-4 w-4" /></a></div>
+          <div className="px-5 pt-4"><a href={site.bookingUrl} {...bookingLinkProps} onClick={() => setOpen(false)} className="btn-rust w-full text-sm">{t.ui.bookChair}<ArrowIcon className="h-4 w-4" /></a></div>
         </div>
       )}
     </header>
@@ -144,7 +150,7 @@ function Hero() {
               {t.hero.title1}<br /><span className="text-rust">{t.hero.title2}</span>
             </h1>
             <div className="reveal reveal-delay-2 mt-16 flex flex-col gap-4 sm:mt-20 sm:flex-row sm:items-center">
-              <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-rust text-sm">{t.hero.ctaBook}<ArrowIcon className="h-4 w-4" /></a>
+              <a href={site.bookingUrl} {...bookingLinkProps} className="btn-rust text-sm">{t.hero.ctaBook}<ArrowIcon className="h-4 w-4" /></a>
               <a href="#services" className="btn-outline text-sm">{t.hero.ctaBoard}</a>
             </div>
           </div>
@@ -432,7 +438,12 @@ function Booking() {
                 </div>
               ))}
             </div>
-            <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-rust mt-7 w-full text-sm sm:w-auto">{t.booking.widgetCta}<ArrowIcon className="h-4 w-4" /></a>
+            <a href={site.bookingUrl} {...bookingLinkProps} className="btn-rust mt-7 w-full text-sm sm:w-auto">{t.booking.widgetCta}<ArrowIcon className="h-4 w-4" /></a>
+            <div className="mt-5 flex items-center gap-2.5 border-t border-ash/20 pt-4">
+              <PhoneIcon className="h-4 w-4 shrink-0 text-brass" />
+              <span className="font-display text-[0.62rem] uppercase tracking-[0.18em] text-cream-dim">{t.booking.phoneFallback}</span>
+              <a href={site.phoneHref} className="font-display text-[0.72rem] uppercase tracking-[0.14em] text-cream transition-colors hover:text-brass">{site.phone}</a>
+            </div>
           </div>
       </div>
     </SectionShell>
@@ -440,76 +451,9 @@ function Booking() {
 }
 
 /* ============ BOOKING FORM ============ */
-const inputClass = "w-full bg-ink border border-ash/30 px-4 py-3 font-sans text-sm text-cream placeholder:text-ash/60 transition-colors focus:border-brass focus:outline-none focus:ring-1 focus:ring-brass/40";
+/* Убрано: форма-заявка не работала на статическом хостинге (API-роуты вырезаются
+   при статической сборке), а её роль выполняет виджет CRM из блока Booking. */
 
-function BookingForm() {
-  const { t } = useI18n();
-  const [status, setStatus] = React.useState<"idle"|"loading"|"success"|"error">("idle");
-  const [errMsg, setErrMsg] = React.useState("");
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setStatus("loading"); setErrMsg("");
-    const data = new FormData(e.currentTarget);
-    const payload = { name: String(data.get("name")), phone: String(data.get("phone")), service: String(data.get("service")), master: String(data.get("master")||""), date: String(data.get("date")||""), time: String(data.get("time")||""), notes: String(data.get("notes")||"") };
-    try {
-      const res = await fetch("/api/booking", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload) });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error || "Failed");
-      setStatus("success"); e.currentTarget.reset();
-    } catch (err) { setStatus("error"); setErrMsg(err instanceof Error ? err.message : "Something went wrong"); }
-  }
-  if (status === "success") {
-    return (
-      <SectionShell id="booking-form" className="bg-ink">
-        <div className="reveal mx-auto max-w-xl border border-brass/40 bg-ink-2 p-8 text-center sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center border border-rust bg-rust/10 text-rust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-7 w-7"><path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-          <h3 className="mt-6 font-anton text-3xl text-cream sm:text-4xl">{t.bookingForm.successTitle}</h3>
-          <p className="mt-4 text-sm leading-relaxed text-cream-dim">{t.bookingForm.successDesc}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center"><a href={site.phoneHref} className="btn-outline text-xs"><PhoneIcon className="h-3.5 w-3.5" />{t.bookingForm.successCall}</a><button type="button" onClick={() => setStatus("idle")} className="btn-rust text-xs">{t.bookingForm.successAgain}<ArrowIcon className="h-3.5 w-3.5" /></button></div>
-        </div>
-      </SectionShell>
-    );
-  }
-  return (
-    <SectionShell id="booking-form" className="relative overflow-hidden bg-ink">
-      <div className="absolute inset-0 -z-10"><div className="absolute inset-0 bg-brick opacity-30" /><div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/85 to-ink" /></div>
-      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-        <div className="reveal flex flex-col">
-          <Eyebrow>{t.bookingForm.eyebrow}</Eyebrow>
-          <h2 className="heading-xl mt-5 text-4xl sm:text-5xl md:text-6xl text-cream">{t.bookingForm.title1}<br /><span className="text-rust">{t.bookingForm.title2}</span></h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-cream-dim sm:text-lg">{t.bookingForm.desc}</p>
-          <div className="mt-8 grid gap-px overflow-hidden border border-ash/20 bg-ash/15">
-            <a href={site.phoneHref} className="group flex items-center gap-3 bg-ink-2 p-4 hover:bg-ink-3"><PhoneIcon className="h-5 w-5 text-brass" /><span className="font-display text-xs uppercase tracking-[0.15em] text-cream-dim">{site.phone}</span></a>
-            <div className="flex items-center gap-3 bg-ink-2 p-4"><ClockIcon className="h-5 w-5 text-brass" /><span className="font-display text-xs uppercase tracking-[0.15em] text-cream-dim">{t.booking.hoursLabel}</span></div>
-            <div className="flex items-center gap-3 bg-ink-2 p-4"><PinIcon className="h-5 w-5 text-brass" /><span className="font-display text-xs uppercase tracking-[0.15em] text-cream-dim">{t.booking.addressLabel}</span></div>
-          </div>
-        </div>
-        <form onSubmit={onSubmit} className="reveal reveal-delay-1 border border-ash/25 bg-ink-2 p-6 sm:p-8" noValidate>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5"><label htmlFor="bf-name" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.nameLabel} <span className="text-rust">*</span></label><input id="bf-name" name="name" type="text" required minLength={2} autoComplete="name" placeholder={t.bookingForm.namePlaceholder} className={inputClass} /></div>
-            <div className="flex flex-col gap-1.5"><label htmlFor="bf-phone" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.phoneLabel} <span className="text-rust">*</span></label><input id="bf-phone" name="phone" type="tel" required autoComplete="tel" placeholder={t.bookingForm.phonePlaceholder} className={inputClass} /></div>
-          </div>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5"><label htmlFor="bf-service" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.serviceLabel} <span className="text-rust">*</span></label><select id="bf-service" name="service" required defaultValue="" className={inputClass}><option value="" disabled>{t.bookingForm.servicePlaceholder}</option>{t.services.items.map((s) => <option key={s.no} value={s.name}>{s.name} · {s.price}</option>)}</select></div>
-            <div className="flex flex-col gap-1.5"><label htmlFor="bf-master" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.masterLabel}</label><select id="bf-master" name="master" defaultValue="" className={inputClass}><option value="">{t.bookingForm.masterAny}</option>{t.masters.items.map((m) => <option key={m.name} value={m.name}>{m.name} — «{m.nickname}»</option>)}</select></div>
-          </div>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5"><label htmlFor="bf-date" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.dateLabel}</label><input id="bf-date" name="date" type="date" className={`${inputClass} [color-scheme:dark]`} /></div>
-            <div className="flex flex-col gap-1.5"><label htmlFor="bf-time" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.timeLabel}</label><select id="bf-time" name="time" defaultValue="" className={inputClass}><option value="">{t.bookingForm.timeAny}</option><option value="morning">{t.bookingForm.timeMorning}</option><option value="lunch">{t.bookingForm.timeLunch}</option><option value="evening">{t.bookingForm.timeEvening}</option><option value="late">{t.bookingForm.timeLate}</option></select></div>
-          </div>
-          <div className="mt-5 flex flex-col gap-1.5"><label htmlFor="bf-notes" className="font-display text-[0.62rem] uppercase tracking-[0.22em] text-brass">{t.bookingForm.notesLabel}</label><textarea id="bf-notes" name="notes" rows={3} maxLength={500} placeholder={t.bookingForm.notesPlaceholder} className={`${inputClass} resize-none`} /></div>
-          {status === "error" && <div className="mt-5 flex items-start gap-2 border border-rust/50 bg-rust/10 p-3 text-sm text-cream"><CloseIcon className="mt-0.5 h-4 w-4 shrink-0 text-rust" /><span>{errMsg}</span></div>}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <button type="submit" disabled={status === "loading"} className="btn-rust text-sm disabled:cursor-not-allowed disabled:opacity-60">
-              {status === "loading" ? <><span className="h-4 w-4 animate-spin rounded-full border-2 border-cream/40 border-t-cream" />{t.bookingForm.sending}</> : <>{t.bookingForm.submit}<ArrowIcon className="h-4 w-4" /></>}
-            </button>
-            <span className="font-display text-[0.6rem] uppercase tracking-[0.18em] text-ash">{t.bookingForm.spamNote}</span>
-          </div>
-        </form>
-      </div>
-    </SectionShell>
-  );
-}
 
 /* ============ REVIEWS ============ */
 function Stars({ rating }: { rating: number }) {
@@ -634,7 +578,7 @@ function Footer({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-4">
-              <BrandMark className="h-12 w-12 shrink-0 text-rust" />
+              <LogoMark className="h-12 w-12 shrink-0" />
               <div className="leading-none"><div className="font-anton text-3xl tracking-[0.06em] text-cream sm:text-4xl">{t.brandName}</div><div className="mt-1.5 font-display text-[0.62rem] uppercase tracking-[0.3em] text-brass">{t.footer.tagline}</div></div>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">

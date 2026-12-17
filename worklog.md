@@ -112,3 +112,22 @@ Stage Summary:
 - Selection persists across sessions via localStorage.
 - All text content, SEO metadata, and JSON-LD schema are fully translated.
 - Cyrillic rendering: Oswald + Inter fonts include Cyrillic subsets; Anton falls back to Oswald for Cyrillic chars (per-character browser fallback).
+
+---
+Task ID: 13 (связка с собственной CRM вместо Soline)
+Agent: main (user request)
+Task: Убрать сторонний сервис онлайн-записи (Sonline, у-шаха.рф/book.html?m=sah744), поставить фирменный логотип и подключить собственную CRM (shax-crm) — дешевле и стабильнее подписки.
+
+Work Log:
+- Логотип: добавлен компонент `LogoMark` (icons.tsx) — точная цветная копия фирменного знака `src/app/icon.svg` (тёмный квадрат #121212, медно-рыжая «Ш» с расчёской и ножницами, rx=14). Установлен в: шапку (был монохромный BrandMark), мобильное меню, футер. BrandMark остался как декоративный «ватермарк» в секции «О нас».
+- bookingUrl (data.ts): вместо внешней ссылки на Soline — переменная `NEXT_PUBLIC_BOOKING_URL` (задаётся при сборке), по умолчанию якорь `#booking`. Все 4 кнопки записи (шапка, hero, мобильное меню, карточка записи) используют общий `bookingLinkProps`: внешний адрес открывается в новой вкладке, якорь — обычный переход.
+- В карточку записи добавлена строка-фолбэк «Или позвони: +7 925 038-75-74» (переводы RU/EN `booking.phoneFallback`) — запись не зависит от работоспособности виджета.
+- Удалена мёртвая секция BookingForm (не рендерилась; её POST /api/booking на статическом хостинге возвращал 404 — API-роуты вырезаются статической сборкой). Роль формы выполняет виджет CRM.
+- Переводы: удалён блок `bookingForm` (тип + RU + EN), добавлен `booking.phoneFallback`.
+- Workflow static-deploy.yml: шаг Build static export теперь пробрасывает `NEXT_PUBLIC_BOOKING_URL` из переменной репозитория `BOOKING_URL` (Settings → Secrets and variables → Actions → Variables). Пустая переменная = кнопки ведут на #booking + телефон.
+- Проверено: lint чисто, статическая сборка (STATIC_EXPORT=1) успешна, скриншоты (шапка/запись/футер/мобильное меню) — логотип и фолбэк на месте, ошибок рендера нет.
+
+Stage Summary:
+- Сайт больше не зависит от Soline: кнопки записи ведут на собственный виджет CRM (адрес — одна переменная GitHub) либо на секцию записи с телефоном.
+- Фирменный логотип стоит в шапке, мобильном меню и футере; favicon тот же знак.
+- Связка: stal-barbershop (статика на Timeweb Apps, от 1 ₽/мес) + shax-crm (Docker, ~188 ₽/мес) + Telegram-бот + PWA-пуши — все уведомления бесплатны, чужих сервисов нет.

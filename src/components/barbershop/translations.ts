@@ -74,36 +74,7 @@ export type Dict = {
     widgetDesc: string;
     widgetCta: string;
     cta: string;
-  };
-  bookingForm: {
-    eyebrow: string;
-    title1: string;
-    title2: string;
-    desc: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    phoneLabel: string;
-    phonePlaceholder: string;
-    serviceLabel: string;
-    servicePlaceholder: string;
-    masterLabel: string;
-    masterAny: string;
-    dateLabel: string;
-    timeLabel: string;
-    timeAny: string;
-    timeMorning: string;
-    timeLunch: string;
-    timeEvening: string;
-    timeLate: string;
-    notesLabel: string;
-    notesPlaceholder: string;
-    submit: string;
-    sending: string;
-    spamNote: string;
-    successTitle: string;
-    successDesc: string;
-    successCall: string;
-    successAgain: string;
+    phoneFallback: string;
   };
   reviews: {
     eyebrow: string;
@@ -252,36 +223,7 @@ export const translations: Record<Lang, Dict> = {
       widgetDesc: "Выбери услугу и свободное время — система запишет тебя за минуту.",
       widgetCta: "Записаться онлайн",
       cta: "Записаться",
-    },
-    bookingForm: {
-      eyebrow: "Быстрая заявка",
-      title1: "Без",
-      title2: "ожидания.",
-      desc: "Оставь имя и номер. Перезвоним — обычно в течение 10 минут в рабочие часы.",
-      nameLabel: "Имя",
-      namePlaceholder: "Иван Петров",
-      phoneLabel: "Телефон",
-      phonePlaceholder: "+7 999 123-45-67",
-      serviceLabel: "Услуга",
-      servicePlaceholder: "Выбери услугу…",
-      masterLabel: "Мастер",
-      masterAny: "Любой мастер",
-      dateLabel: "Дата",
-      timeLabel: "Время",
-      timeAny: "Любое",
-      timeMorning: "Утро · 10–13",
-      timeLunch: "Обед · 13–16",
-      timeEvening: "Вечер · 16–20",
-      timeLate: "Поздний · 20–22",
-      notesLabel: "Примечание",
-      notesPlaceholder: "Длина бороды, детское кресло, первый визит — что стоит знать.",
-      submit: "Отправить заявку",
-      sending: "Отправка…",
-      spamNote: "Без спама и рассылок.",
-      successTitle: "Заявка принята.",
-      successDesc: "Приняли. Перезвоним в течение 10 минут в рабочие часы. Жди.",
-      successCall: "Или позвони",
-      successAgain: "Отправить ещё",
+      phoneFallback: "Или позвони:",
     },
     reviews: {
       eyebrow: "Слово клиентов",
@@ -448,36 +390,7 @@ export const translations: Record<Lang, Dict> = {
       widgetDesc: "Choose a service and an available time — the system books you in a minute.",
       widgetCta: "Book online",
       cta: "Book",
-    },
-    bookingForm: {
-      eyebrow: "Quick request",
-      title1: "Skip the",
-      title2: "hold music.",
-      desc: "Drop your name and number. We text you back — usually inside 10 minutes while we're open.",
-      nameLabel: "Your name",
-      namePlaceholder: "Ivan Petrov",
-      phoneLabel: "Phone",
-      phonePlaceholder: "+7 999 123-45-67",
-      serviceLabel: "Service",
-      servicePlaceholder: "Pick a service…",
-      masterLabel: "Master",
-      masterAny: "Any master",
-      dateLabel: "Preferred date",
-      timeLabel: "Preferred time",
-      timeAny: "Any time",
-      timeMorning: "Morning · 10–13",
-      timeLunch: "Lunch · 13–16",
-      timeEvening: "Evening · 16–20",
-      timeLate: "Late · 20–22",
-      notesLabel: "Notes",
-      notesPlaceholder: "Beard length, kid's chair, first visit — anything we should know.",
-      submit: "Send request",
-      sending: "Sending…",
-      spamNote: "No spam, no mailing lists.",
-      successTitle: "Request logged.",
-      successDesc: "We've got it. We'll call you back within 10 minutes during open hours. Sit tight.",
-      successCall: "Or call now",
-      successAgain: "Send another",
+      phoneFallback: "Or call:",
     },
     reviews: {
       eyebrow: "Word on the chair",

@@ -8,7 +8,11 @@ export const site = {
   addressShort: "ул. Михайлова, 39",
   phone: "+7 925 038-75-74",
   phoneHref: "tel:+79250387574",
-  bookingUrl: "https://xn--k1agajh.xn--p1ai/book.html?m=sah744",
+  // Куда ведут кнопки «Записаться». По умолчанию — якорь секции записи на самом сайте.
+  // После деплоя CRM (shax-crm) задай адрес её виджета переменной GitHub BOOKING_URL
+  // (Settings → Secrets and variables → Actions → Variables), например:
+  //   https://jonik00-shax-crm-xxxx.twc1.net/widget
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || "#booking",
   hours: "11:00 — 20:30",
   hoursShort: "11:00 — 20:30",
   email: "chair@u-shaha.barbershop",
